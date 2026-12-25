@@ -17,6 +17,8 @@ const DYNAMIC_LIBRARIES: string[] = [];
 
 const NO_QUALITY = new Set([".gif", ".svg", ".svgz", ".ppm", ".pnm"]);
 const OPAQUE = new Set([".jpg", ".jpeg", ".jpe", ".jfif", ".ppm", ".pnm"]);
+// Formats with a real lossless mode in libvips (webpsave, heifsave, jxlsave).
+const LOSSLESS_CAPABLE = new Set([".webp", ".avif", ".jxl"]);
 
 const COLOURSPACES: Record<string, string> = {
 	srgb: "srgb",
@@ -58,6 +60,18 @@ const conversionOptions = (
 
 	if (!settings.metadata || settings.metadata === "false")
 		options.strip = true;
+
+	// Lossless is the default for WebP, AVIF and JXL. Quality only applies when the
+	// user turns lossless off.
+	const lossless =
+		LOSSLESS_CAPABLE.has(to) &&
+		(settings.lossless === undefined ||
+			settings.lossless === true ||
+			settings.lossless === "true");
+	if (lossless) {
+		options.lossless = true;
+		return options;
+	}
 
 	const quality = Number(settings.quality ?? settings.compression);
 	if (!Number.isNaN(quality) && quality > 0 && !NO_QUALITY.has(to))

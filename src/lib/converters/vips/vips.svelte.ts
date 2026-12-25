@@ -79,6 +79,17 @@ export class VipsConverter extends Converter {
 		const to = input.to.toLowerCase();
 		const settings: SettingDefinition[] = [];
 
+		if (["webp", "avif", "jxl"].includes(to.replace(/^\./, ""))) {
+			settings.push({
+				key: "lossless",
+				label: "Lossless",
+				type: "boolean",
+				default: true,
+				description:
+					"Store every pixel exactly. Turn off to use the quality setting below.",
+			});
+		}
+
 		if (VIPS_QUALITY_FORMATS.has(to)) {
 			settings.push({
 				key: "quality",
