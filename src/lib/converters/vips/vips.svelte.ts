@@ -86,6 +86,8 @@ export class VipsConverter extends Converter {
 				type: "number",
 				min: 0,
 				max: 100,
+				// near lossless default; users can still lower it
+				default: 95,
 				placeholder: m["convert.settings.image.quality.placeholder"](),
 			});
 		}

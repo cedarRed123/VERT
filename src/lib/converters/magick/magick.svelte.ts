@@ -220,6 +220,9 @@ export class MagickConverter extends Converter {
 			type: "number",
 			min: 0,
 			max: 100,
+			// 95 is near lossless for JPEG/WebP and leaves PNG compression at its
+			// maximum level. Users can still lower it.
+			default: 95,
 			placeholder: m["convert.settings.image.quality.placeholder"](),
 		};
 		settings.push(quality);
