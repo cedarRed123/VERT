@@ -33,6 +33,35 @@
 			)
 			.join(", ") || "none";
 
+	// Extension lists for the Audio and Video cards. The ffmpeg audio converter also lists
+	// video containers, so Audio keeps only audio extensions.
+	const AUDIO_EXTENSIONS = new Set([
+		"aac", "ac3", "aif", "aifc", "aiff", "alac", "amr", "ape", "au", "caf",
+		"dff", "dsd", "dsf", "flac", "m4a", "m4b", "mogg", "mp1", "mp2", "mp3",
+		"mpc", "mqa", "oga", "ogg", "opus", "qoa", "raw", "tta", "voc", "wav", "wma",
+	]);
+	const VIDEO_EXTENSIONS = new Set([
+		"mp4", "m4v", "mkv", "webm", "mov", "f4v", "3gp", "3g2", "mts", "m2ts", "ts",
+		"avi", "wmv", "flv", "vob", "mpg", "mpeg", "mxf", "ogv", "ogx", "gxf",
+		"asf", "divx", "swf", "amv", "nut", "ivf", "y4m", "h264", "gif", "apng",
+	]);
+
+	const formatsFor = (names: string[], keep: Set<string>) =>
+		Array.from(
+			new Set(
+				converters
+					.filter((c) => names.includes(c.name))
+					.flatMap((c) =>
+						c.supportedFormats
+							.filter((f) => keep.has(f.name.replace(/^\./, "")))
+							.map(
+								(f) =>
+									`${f.name}${f.fromSupported && f.toSupported ? "" : "*"}`,
+							),
+					),
+			),
+		).join(", ") || "none";
+
 	const getImageFormats = () =>
 		Array.from(
 			new Set(
@@ -70,7 +99,7 @@
 				status: categoryStatus("image"),
 			},
 			Audio: {
-				formats: getSupportedFormats("ffmpeg"),
+				formats: formatsFor(["ffmpeg"], AUDIO_EXTENSIONS),
 				icon: AudioLinesIcon,
 				title: m["upload.cards.audio"](),
 				status: categoryStatus("audio") || "idle",
@@ -83,34 +112,27 @@
 			},
 		};
 
-		if (!DISABLE_ALL_EXTERNAL_REQUESTS) {
-			const formats = Array.from(
-				new Set([
-					...getSupportedFormats("vertd").split(", "),
-					...getSupportedFormats("mediabunny").split(", "),
-				]),
-			)
-				.filter((f) => f !== "none")
-				.join(", ");
+		// Video is always shown. VERT's vertd server is only listed when external requests are on.
+		const videoConverters = DISABLE_ALL_EXTERNAL_REQUESTS
+			? ["mediabunny", "ffmpeg-video", "worker"]
+			: ["mediabunny", "ffmpeg-video", "worker", "vertd"];
+		const mediabunnyAvailable = converters
+			.find((c) => c.name === "mediabunny")
+			?.isAvailable();
+		const vertdReady = !DISABLE_ALL_EXTERNAL_REQUESTS && $vertdLoaded === true;
+		const videoStatus =
+			vertdReady && mediabunnyAvailable
+				? "ready"
+				: vertdReady || mediabunnyAvailable
+					? "partially-ready"
+					: "error";
 
-			const mediabunnyAvailable = converters
-				.find((c) => c.name === "mediabunny")
-				?.isAvailable();
-			const vertdReady = $vertdLoaded === true;
-			const videoStatus =
-				vertdReady && mediabunnyAvailable
-					? "ready"
-					: vertdReady || mediabunnyAvailable
-						? "partially-ready"
-						: "error";
-
-			output.Video = {
-				formats,
-				icon: FilmIcon,
-				title: m["upload.cards.video"](),
-				status: videoStatus as WorkerStatus,
-			};
-		}
+		output.Video = {
+			formats: formatsFor(videoConverters, VIDEO_EXTENSIONS),
+			icon: FilmIcon,
+			title: m["upload.cards.video"](),
+			status: videoStatus as WorkerStatus,
+		};
 
 		return output;
 	});
