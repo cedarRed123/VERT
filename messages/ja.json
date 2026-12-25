@@ -9,8 +9,7 @@
 	},
 	"footer": {
 		"copyright": "© {year} VERT.",
-		"source_code": "ソースコード",
-		"discord_server": "Discordサーバー"
+		"source_code": "ソースコード"
 	},
 	"upload": {
 		"title": "きっと気に入るファイル変換ツール。",
@@ -20,7 +19,7 @@
 			"convert": "変換"
 		},
 		"cards": {
-			"title": "VERTがサポートしている形式",
+			"title": "{app}がサポートしている形式",
 			"images": "画像",
 			"audio": "音声",
 			"documents": "ドキュメント",
@@ -111,7 +110,7 @@
 			},
 			"language": {
 				"title": "言語",
-				"description": "VERTインターフェイスの表示言語を選択してください。"
+				"description": "{app}インターフェイスの表示言語を選択してください。"
 			}
 		},
 		"conversion": {
@@ -140,7 +139,7 @@
 			"filename": {
 				"format": "ファイル名フォーマット",
 				"description": "これはダウンロード時のファイル名を決定します（拡張子を除く）。以下のテンプレートを使用できます：<b>%name%</b>（元のファイル名）、<b>%extension%</b>（元の拡張子）、<b>%date%</b>（変換日時）。",
-				"placeholder": "VERT_%name%"
+				"placeholder": "{app}_%name%"
 			}
 		},
 		"vertd": {
@@ -150,7 +149,7 @@
 			"available": "利用可能（コミットID {commitId}）",
 			"unavailable": "利用不可（URLが正しいですか？）",
 			"description": {
-				"main": "<code>vertd</code>プロジェクトはFFmpegのサーバーラッパーです。これにより、GPUの性能を活かして高速に変換しつつ、VERTのウェブインターフェイスから簡単に動画を変換できます。",
+				"main": "<code>vertd</code>プロジェクトはFFmpegのサーバーラッパーです。これにより、GPUの性能を活かして高速に変換しつつ、{app}のウェブインターフェイスから簡単に動画を変換できます。",
 				"info": "私たちは利便性のために公開インスタンスをホストしていますが、自分のPCやサーバーでも簡単にホストできます。バイナリは[vertd_link]こちら[/vertd_link]からダウンロードできます。今後さらにセットアップが簡単になる予定です！"
 			},
 			"instance": {
@@ -176,12 +175,6 @@
 		},
 		"privacy": {
 			"title": "プライバシーとデータ",
-			"plausible": {
-				"title": "Plausible解析",
-				"description": "私たちはプライバシー重視の解析ツール[plausible_link]Plausible[/plausible_link]を使用しています。すべてのデータは匿名化・集計され、個人情報は一切収集・保存されません。統計情報は[analytics_link]こちら[/analytics_link]で確認でき、以下でオプトアウト可能です。",
-				"opt_in": "参加する",
-				"opt_out": "参加しない"
-			},
 			"cache": {
 				"title": "キャッシュ管理",
 				"description": "コンバーターファイルをブラウザにキャッシュして再ダウンロードを防ぎ、パフォーマンスを向上させます。",
@@ -198,43 +191,18 @@
 	"about": {
 		"title": "について",
 		"why": {
-			"title": "なぜVERT？",
-			"description": "<b>従来のファイルコンバーターにはいつもがっかりしてきました。</b>見た目が悪く、広告だらけで、そして何より遅い。私たちはそれらの問題をすべて解決するためにVERTを作りました。<br/><br/>動画以外のファイルは完全にデバイス上で変換されるため、サーバーとのやり取りによる遅延もなく、あなたのファイルを覗き見ることもありません。<br/><br/>動画は超高速RTX 4000 Adaサーバーで処理され、変換しなかった場合は1時間以内に削除されます。変換された動画も1時間またはダウンロード完了後に削除されます。"
-		},
-		"sponsors": {
-			"title": "スポンサー",
-			"description": "私たちを支援したい場合は、[discord_link]Discord[/discord_link]サーバーで開発者に連絡するか、以下のメールアドレスまでご連絡ください。",
-			"email_copied": "メールアドレスをコピーしました！"
+			"title": "なぜ{app}？"
 		},
 		"resources": {
 			"title": "リソース",
-			"discord": "Discord",
-			"source": "ソース",
-			"email": "メール"
-		},
-		"donate": {
-			"title": "VERTを支援する",
-			"description": "あなたの支援でVERTの維持と改善を続けられます。",
-			"one_time": "一度きり",
-			"monthly": "毎月",
-			"custom": "カスタム",
-			"pay_now": "今すぐ支払う",
-			"donate_amount": "${amount} USDを寄付",
-			"thank_you": "ご支援ありがとうございます！",
-			"payment_failed": "支払いに失敗しました: {message}{period} 請求は行われていません。",
-			"donation_error": "寄付の処理中にエラーが発生しました。後でもう一度お試しください。",
-			"payment_error": "支払い情報の取得中にエラーが発生しました。後でもう一度お試しください。"
+			"source": "ソース"
 		},
 		"credits": {
 			"title": "クレジット",
-			"contact_team": "開発チームに連絡したい場合は、「リソース」カードに記載されたメールをご利用ください。",
 			"notable_contributors": "特筆すべき貢献者",
 			"notable_description": "VERTに大きく貢献してくださった方々に感謝します。",
-			"github_contributors": "GitHubの貢献者",
-			"github_description": "多くの方々に感謝します！[github_link]あなたも参加してみませんか？[/github_link]",
-			"no_contributors": "まだ誰も貢献していないようです… [contribute_link]最初の貢献者になりましょう！[/contribute_link]",
 			"libraries": "ライブラリ",
-			"libraries_description": "長年にわたり優れたライブラリを提供してくれているFFmpeg（音声・動画）、ImageMagick（画像）、Pandoc（ドキュメント）に感謝します。VERTはこれらに依存して動作しています。",
+			"libraries_description": "長年にわたり優れたライブラリを提供してくれているFFmpeg（音声・動画）、ImageMagick（画像）、Pandoc（ドキュメント）に感謝します。{app}はこれらに依存して動作しています。",
 			"roles": {
 				"lead_developer": "リード開発者；変換バックエンド、UI実装",
 				"developer": "開発者；UI実装",
@@ -242,9 +210,6 @@
 				"docker_ci": "DockerとCIの保守担当",
 				"former_cofounder": "元共同創設者・デザイナー"
 			}
-		},
-		"errors": {
-			"github_contributors": "GitHub貢献者の取得エラー"
 		}
 	},
 	"workers": {

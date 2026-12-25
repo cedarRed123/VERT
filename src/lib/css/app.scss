@@ -42,8 +42,13 @@
 	--accent-blue-alt: hsl(220, 100%, 50%);
 	--accent-green: hsl(140, 70%, 74%);
 	--accent-green-alt: hsl(140, 66%, 55%);
-	--accent: var(--accent-pink);
-	--accent-alt: var(--accent-pink-alt);
+	// Chrysalis brand: jade body with a gold band (see static/brand/chrysalis-mark.svg)
+	--accent-jade: hsl(158, 55%, 62%);
+	--accent-jade-alt: hsl(160, 70%, 40%);
+	--accent-jade-muted: hsl(162, 80%, 24%);
+	--accent-gold: hsl(43, 92%, 52%);
+	--accent: var(--accent-jade);
+	--accent-alt: var(--accent-jade-alt);
 	--accent-pink-transparent: hsla(303, 100%, 50%, 0);
 	--accent-red-transparent: hsla(348, 100%, 50%, 0);
 	--accent-purple-transparent: hsla(264, 100%, 50%, 0);
@@ -56,7 +61,7 @@
 	--fg-on-accent: hsl(0, 0%, 0%);
 	--fg-on-badge: hsl(0, 0%, 0%);
 	// readable version of the accent color
-	--fg-accent: var(--accent-pink-muted);
+	--fg-accent: var(--accent-jade-muted);
 	--fg-failure: var(--accent-red-alt);
 
 	--text-panel: hsl(0, 0%, 100%);
@@ -64,8 +69,8 @@
 	// backgrounds
 	--bg: hsl(0, 0%, 95%);
 
-	--bg-gradient-from: var(--accent-pink);
-	--bg-gradient-to: hsla(303, 100%, 50%, 0);
+	--bg-gradient-from: var(--accent-jade);
+	--bg-gradient-to: hsla(158, 55%, 62%, 0);
 	--bg-gradient-pink-from: var(--accent-pink);
 	--bg-gradient-pink-to: hsla(303, 100%, 50%, 0);
 	--bg-gradient-pink-alt-from: var(--accent-pink);
@@ -153,7 +158,7 @@
 	--bg-panel-highlight: hsl(0, 0%, 92%);
 	--bg-separator: hsla(0, 0%, 0%, 0.2);
 	--bg-button: var(--bg-panel-highlight);
-	--bg-badge: var(--accent-pink);
+	--bg-badge: var(--accent);
 	--bg-input: #e0e0e0;
 
 	--shadow-panel: 0 2px 4px 0 hsla(0, 0%, 0%, 0.15);
@@ -169,8 +174,12 @@
 	--accent-purple-alt: hsl(264, 100%, 50%);
 	--accent-blue: hsl(220, 100%, 78%);
 	--accent-blue-alt: hsl(220, 100%, 50%);
-	--accent: var(--accent-pink);
-	--accent-alt: var(--accent-pink-alt);
+	--accent-jade: hsl(156, 52%, 58%);
+	--accent-jade-alt: hsl(158, 62%, 44%);
+	--accent-jade-muted: hsl(156, 52%, 58%);
+	--accent-gold: hsl(44, 95%, 60%);
+	--accent: var(--accent-jade);
+	--accent-alt: var(--accent-jade-alt);
 	--accent-green: hsl(140, 70%, 74%);
 	--accent-green-alt: hsl(140, 64%, 42%);
 	--accent-pink-transparent: hsla(303, 100%, 50%, 0);
@@ -192,8 +201,8 @@
 
 	--text-panel: hsl(220, 4%, 24%);
 
-	--bg-gradient-from: hsla(303, 100%, 50%, 0.1);
-	--bg-gradient-to: hsla(303, 100%, 50%, 0);
+	--bg-gradient-from: hsla(158, 70%, 45%, 0.12);
+	--bg-gradient-to: hsla(158, 70%, 45%, 0);
 	--bg-gradient-pink-from: hsla(303, 100%, 50%, 0.1);
 	--bg-gradient-pink-to: hsla(303, 100%, 50%, 0);
 	--bg-gradient-pink-alt-from: var(--accent-pink);
@@ -281,7 +290,7 @@
 	--bg-panel-highlight: hsl(220, 2%, 32%);
 	--bg-separator: hsl(220, 4%, 28%);
 	--bg-button: hsl(220, 6%, 34%);
-	--bg-badge: var(--accent-pink);
+	--bg-badge: var(--accent);
 
 	--shadow-panel: 0 4px 6px 0 hsla(0, 0%, 0%, 0.15);
 

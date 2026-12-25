@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+	<head>
+		<style>
+			@font-face {
+				font-family: "Radio Canada Big";
+				font-weight: 600;
+				src: url("../../node_modules/@fontsource/radio-canada-big/files/radio-canada-big-latin-600-normal.woff2")
+					format("woff2");
+			}
+			@font-face {
+				font-family: "Host Grotesk";
+				font-weight: 400;
+				src: url("../../src/lib/assets/font/HostGrotesk-Regular.woff2")
+					format("woff2");
+			}
+			body {
+				margin: 0;
+			}
+			.card {
+				width: 1000px;
+				height: 500px;
+				box-sizing: border-box;
+				padding: 0 80px;
+				display: flex;
+				align-items: center;
+				gap: 48px;
+				background: radial-gradient(
+					circle at 22% 40%,
+					#1f6b50 0%,
+					#0e2c22 60%
+				);
+				color: #fff;
+			}
+			h1 {
+				font:
+					600 104px/1 "Radio Canada Big",
+					sans-serif;
+				margin: 0;
+				letter-spacing: -2px;
+			}
+			p {
+				font:
+					400 34px/1.3 "Host Grotesk",
+					sans-serif;
+				margin: 18px 0 0;
+				color: #bdebd9;
+			}
+			.gold {
+				color: #f4be2a;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="card">
+			<img
+				src="../../static/brand/chrysalis-mark.svg"
+				width="300"
+				height="300"
+			/>
+			<div>
+				<h1>Chrysalis</h1>
+				<p>
+					Files in, new formats out.<br /><span class="gold"
+						>Based on VERT</span
+					>
+				</p>
+			</div>
+		</div>
+	</body>
+</html>

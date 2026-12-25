@@ -1,15 +1,20 @@
 import { PUB_DISABLE_ALL_EXTERNAL_REQUESTS, PUB_ENV } from "$app/env/public";
 
+// The app's display name. Change it here (and in static/manifest.json); translations
+// take it through the {app} parameter, so messages/*.json need no edits.
+export const APP_NAME = "Chrysalis";
+
+// this fork's own source code
+export const GITHUB_URL_SOURCE = "https://github.com/cedarRed123/VERT";
+// the upstream project this fork is based on (AGPL-3.0)
 export const GITHUB_URL_VERT = "https://github.com/VERT-sh/VERT";
 export const GITHUB_URL_VERTD = "https://github.com/VERT-sh/vertd";
-export const GITHUB_API_URL = "https://api.github.com/repos/VERT-sh/VERT";
-export const DISCORD_URL = "https://discord.gg/kqevGxYPak";
 export const VERT_NAME =
 	{
-		development: "VERT Local",
-		nightly: "VERT Nightly",
-	}[PUB_ENV as string] ?? "VERT.sh";
-export const CONTACT_EMAIL = "hello@vert.sh";
+		development: `${APP_NAME} Local`,
+		nightly: `${APP_NAME} Nightly`,
+	}[PUB_ENV as string] ?? APP_NAME;
+export const DEFAULT_FILENAME_FORMAT = `${APP_NAME}_%name%`;
 
 // i'm not entirely sure this should be in consts.ts, but it is technically a constant as .env is static for VERT
 export const DISABLE_ALL_EXTERNAL_REQUESTS =

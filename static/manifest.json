@@ -1,11 +1,11 @@
 {
-	"name": "VERT",
-	"short_name": "VERT",
-	"description": "The file converter you'll love",
+	"name": "Chrysalis",
+	"short_name": "Chrysalis",
+	"description": "A private file converter, based on VERT",
 	"start_url": "/",
 	"display": "standalone",
 	"background_color": "#ffffff",
-	"theme_color": "#F2ABEE",
+	"theme_color": "#3DBE8F",
 	"icons": [
 		{
 			"src": "lettermark.jpg",

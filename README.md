@@ -1,17 +1,18 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/bf441748-0ec5-4c8a-b3e5-11301ee3f0bd" alt="VERT's logo" height="100">
+  <img src="static/brand/chrysalis-mark.svg" alt="Chrysalis mark" height="100">
 </p>
-<h1 align="center"><a href="https://vert.sh">VERT.sh</a></h1>
+<h1 align="center">Chrysalis</h1>
 
-VERT is a file conversion utility that uses WebAssembly to convert files on your device instead of a cloud. Check out the live instance at [vert.sh](https://vert.sh).
+Chrysalis is a private copy of [VERT](https://github.com/VERT-sh/VERT), the open-source file converter. A chrysalis is the stage where one thing becomes another, which is what this app does to files. Most files are converted on your device with WebAssembly; office documents, PDFs and videos to a target size go to this copy's own conversion worker.
 
-VERT is built in Svelte and TypeScript.
+It is built in Svelte and TypeScript. The name lives in `APP_NAME` in `src/lib/util/consts.ts` (plus `static/manifest.json` and the social card, see `scripts/brand/`).
 
-## Screenshots
+## What is different from VERT
 
-|                     Upload page                      |                     Conversion page                      |
-| :--------------------------------------------------: | :------------------------------------------------------: |
-| ![VERT upload page](docs/images/screenshot-home.png) | ![VERT convert page](docs/images/screenshot-convert.png) |
+- New name, mark and jade and gold colours.
+- No donation, sponsor or Discord prompts, and no analytics.
+- No calls to VERT's public servers: there is no default vertd server (set your own in settings) and no GitHub contributor fetch.
+- A conversion worker for office documents, PDFs and target-size video (`worker/`).
 
 ## Features
 
@@ -22,29 +23,19 @@ VERT is built in Svelte and TypeScript.
 - Conversion settings
 - User-friendly interface built with Svelte
 
-<sup>\* Local video conversion in-browser is supported, but some conversion may require server-side processing. Server video conversion is available with our official instance, but the [daemon](https://github.com/VERT-sh/vertd) is easily self-hostable to maintain privacy and fully local functionality.</sup>
+<sup>\* Local video conversion in-browser is supported, but some conversions need server-side processing, through the worker or your own [vertd](https://github.com/VERT-sh/vertd) daemon.</sup>
 
 ## Documentation
+
+The upstream docs still apply:
 
 - [FAQ](./docs/FAQ.md)
 - [Getting Started](./docs/GETTING_STARTED.md)
 - [Using Docker](./docs/DOCKER.md)
 - [Video Conversion](./docs/VIDEO_CONVERSION.md)
 
-## Contributing
+## Source and licence
 
-Refer to our contributing guidelines before opening an issue or pull request here: [CONTRIBUTING.md](./CONTRIBUTING.md)
+Source of this copy: [github.com/cedarRed123/VERT](https://github.com/cedarRed123/VERT).
 
-## License
-
-This project is licensed under the AGPL-3.0 License, please see the [LICENSE](LICENSE) file for details.
-
-## Star History
-
-<a href="https://star-history.dera.page/#VERT-sh/VERT&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=VERT-sh/VERT&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=VERT-sh/VERT&type=Date" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=VERT-sh/VERT&type=Date" />
- </picture>
-</a>
+Based on [VERT](https://github.com/VERT-sh/VERT) by the VERT developers. Like VERT, it is licensed under the AGPL-3.0 License; please see the [LICENSE](LICENSE) file for details.

@@ -9,6 +9,7 @@
 	} from "@lucide/svelte";
 	import type { ISettings } from "./index.svelte";
 	import { m } from "#lib/paraglide/messages";
+	import { DEFAULT_FILENAME_FORMAT } from "#lib/util/consts";
 	import FancyInput from "#lib/components/functional/FancyInput.svelte";
 	import { effects, sanitize } from "#lib/store/index.svelte";
 	import FormatDropdown from "#lib/components/functional/FormatDropdown.svelte";
@@ -42,7 +43,7 @@
 					</p>
 				</div>
 				<FancyTextInput
-					placeholder="VERT_%name%"
+					placeholder={DEFAULT_FILENAME_FORMAT}
 					bind:value={settings.filenameFormat}
 					extension=".ext"
 					type="text"
@@ -54,7 +55,9 @@
 						{m["settings.conversion.file_type_detection.label"]()}
 					</p>
 					<p class="text-sm font-normal text-muted">
-						{m["settings.conversion.file_type_detection.description"]()}
+						{m[
+							"settings.conversion.file_type_detection.description"
+						]()}
 					</p>
 				</div>
 				<div class="flex w-full gap-3">

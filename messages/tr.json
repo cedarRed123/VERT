@@ -10,7 +10,6 @@
 	"footer": {
 		"copyright": "© {year} VERT.",
 		"source_code": "Kaynak kodu",
-		"discord_server": "Discord sunucusu",
 		"privacy_policy": "Gizlilik politikası"
 	},
 	"upload": {
@@ -21,7 +20,7 @@
 			"convert": "dönüştürmek"
 		},
 		"cards": {
-			"title": "VERT'in desteklediği formatlar...",
+			"title": "{app}'in desteklediği formatlar...",
 			"images": "Görsel",
 			"audio": "Ses",
 			"documents": "Belge",
@@ -44,7 +43,7 @@
 			"partial_support": "Bu format yalnızca şu şekilde dönüştürülebilir: {direction}.",
 			"direction_input": "kaynak",
 			"direction_output": "çıktı",
-			"video_server_processing": "Mümkün olduğunda VERT, videoları doğrudan tarayıcınızda yerel olarak dönüştürür. Bazı dönüştürmeler sunucu tarafında işlem gerektirebilir; yerel olarak nasıl kuracağınızı buradan öğrenebilirsiniz."
+			"video_server_processing": "Mümkün olduğunda {app}, videoları doğrudan tarayıcınızda yerel olarak dönüştürür. Bazı dönüştürmeler sunucu tarafında işlem gerektirebilir; yerel olarak nasıl kuracağınızı buradan öğrenebilirsiniz."
 		}
 	},
 	"convert": {
@@ -307,7 +306,7 @@
 			"disable": "Devre dışı bırak",
 			"language": {
 				"title": "Dil",
-				"description": "VERT arayüzü için tercih ettiğiniz dili seçin."
+				"description": "{app} arayüzü için tercih ettiğiniz dili seçin."
 			}
 		},
 		"conversion": {
@@ -316,7 +315,7 @@
 			"filename": {
 				"format": "Dosya adı formatı",
 				"description": "Bu ayar, <b>dosya uzantısını etkilemeden</b> indirilen dosyanın adını belirleyecektir. Biçimlendirmeye aşağıdaki şablonları ekleyebilirsiniz; bunlar ilgili bilgilerle değiştirilecektir: orijinal dosya adı için <b>%name%</b>, orijinal dosya uzantısı için <b>%extension%</b>, tam ISO 8601 zaman damgası için <b>%datetime%</b>, tarih için <b>%date%</b>, saat için <b>%time%</b> ve unix zaman damgası için <b>%unix%</b>.",
-				"placeholder": "VERT_%name%"
+				"placeholder": "{app}_%name%"
 			},
 			"file_type_detection": {
 				"label": "Dosya türü algılama",
@@ -353,9 +352,8 @@
 			"loading": "yükleniyor...",
 			"available": "kullanılabilir",
 			"unavailable": "uygun değil (url doğru mu?)",
-			"info": "boyut sınırı: {sizeLimit}, işlem no: {commitId}",
 			"description": {
-				"main": "VERT, videoları tarayıcınızda yerel olarak işleyerek güvenli bir şekilde dönüştürür; ancak bazı özel dönüştürmeler bir <code>vertd</code> sunucusuna bağlanmayı ve kullanmayı gerektirebilir. <code>vertd</code>, VERT'in web arayüzünün kullanım kolaylığını korurken, tarayıcınızın dönüştürme sınırlarına takılmadan sunucunun ekran kartını (GPU) kullanarak videoları dönüştürmenize olanak tanır.",
+				"main": "{app}, videoları tarayıcınızda yerel olarak işleyerek güvenli bir şekilde dönüştürür; ancak bazı özel dönüştürmeler bir <code>vertd</code> sunucusuna bağlanmayı ve kullanmayı gerektirebilir. <code>vertd</code>, {app}'in web arayüzünün kullanım kolaylığını korurken, tarayıcınızın dönüştürme sınırlarına takılmadan sunucunun ekran kartını (GPU) kullanarak videoları dönüştürmenize olanak tanır.",
 				"info": "Kolaylık sağlaması açısından herkese açık bir vertd sunucusu sağlıyoruz, ancak nasıl yapılacağını biliyorsanız kendi bilgisayarınızda veya sunucunuzda kendi sunucunuzu barındırmak oldukça kolaydır.",
 				"more": "[vertd_link]Daha fazla bilgi edinin[/vertd_link]"
 			},
@@ -387,12 +385,6 @@
 		},
 		"privacy": {
 			"title": "Gizlilik & kişisel veriler",
-			"plausible": {
-				"title": "Plausible analytics",
-				"description": "Tamamen anonim istatistikler toplamak için gizliliğe odaklı bir analiz aracı olan [plausible_link]Plausible[/plausible_link]’ı kullanıyoruz. Tüm veriler anonimleştirilmiş ve birleştirilmiş şekilde işlenir; hiçbir kişisel veya tanımlanabilir bilgi gönderilmez ya da saklanmaz. Analitik verilerini [analytics_link]buradan[/analytics_link] görüntüleyebilir ve aşağıdan devre dışı bırakmayı seçebilirsiniz.",
-				"opt_in": "Etkinleştir",
-				"opt_out": "Devre dışı bırak"
-			},
 			"cache": {
 				"title": "Önbellek yönetimi",
 				"description": "Dönüştürücü dosyalarını tarayıcınızda önbelleğe alırız, böylece her seferinde yeniden indirmenize gerek kalmaz, performans artar ve veri kullanımı azalır.",
@@ -407,7 +399,7 @@
 			},
 			"site_data": {
 				"title": "Site verileri yönetimi",
-				"description": "Ayarlar ve önbelleğe alınmış dosyalar dahil olmak üzere tüm site verilerini temizleyerek VERT'i varsayılan durumuna sıfırlayın ve sayfayı yeniden yükleyin.",
+				"description": "Ayarlar ve önbelleğe alınmış dosyalar dahil olmak üzere tüm site verilerini temizleyerek {app}'i varsayılan durumuna sıfırlayın ve sayfayı yeniden yükleyin.",
 				"clear_all_data": "Tüm site verilerini temizle",
 				"clear_all_data_confirm_title": "Tüm site verileri temizlensin mi?",
 				"clear_all_data_confirm": "Bu işlem tüm ayarları ve önbelleği sıfırlayacak, ardından sayfayı yeniden yükleyecektir. Bu işlem geri alınamaz.",
@@ -481,45 +473,18 @@
 	"about": {
 		"title": "Hakkımızda",
 		"why": {
-			"title": "Neden VERT?",
-			"description": "<b>Dosya dönüştürücüler bizi her zaman hayal kırıklığına uğratmıştır. </b> Çoğu dönüştürücü site, kötü ve reklamlarla dolu arayüze sahiptir ve en önemlisi yavaştır. Tüm bu sorunları ve daha fazlasını çözen bir alternatif oluşturarak bu sorunu sonsuza kadar çözmeye karar verdik. <br/><br/>Mümkün olduğunda tüm dosyalar tamamen cihazınızda dönüştürülür; bu da sunucuya dosya gönderme ve alma arasında herhangi bir gecikme olmadığı ve dönüştürdüğünüz dosyaları asla gözetleyemeyeceğimiz anlamına gelir.<br/><br/>Dönüştürme işlemi tarayıcınızda yerel olarak desteklenmiyorsa, video dosyaları ışık hızındaki RTX 4000 Ada sunucumuza yüklenir. Videolarınızı dönüştürmezseniz sunucuda bir saat boyunca kalır. Dosyayı dönüştürürseniz, video bir saat boyunca veya tamamen indirilene kadar sunucuda kalır. Ardından dosya sunucumuzdan silinir.<br><br>Minimum düzeyde verilerinizi nasıl işlediğimiz hakkında daha fazla bilgi edinmek için [privacy_link]gizlilik politikamızı[/privacy_link] okuyun."
-		},
-		"sponsors": {
-			"title": "Sponsorlar",
-			"description": "Bizi desteklemek ister misiniz? [discord_link]Discord[/discord_link] sunucumuzda bir geliştiriciyle iletişime geçin veya şu adrese e-posta gönderin:",
-			"email_copied": "E-posta kopyalandı!"
+			"title": "Neden {app}?"
 		},
 		"resources": {
 			"title": "Bağlantılar",
-			"discord": "Discord",
-			"source": "GitHub",
-			"email": "E-posta"
-		},
-		"donate": {
-			"title": "VERT'e bağış yapın",
-			"description": "Desteğinizle VERT'i çalıştırmaya ve geliştirmeye devam edebiliriz.",
-			"one_time": "Tek seferlik",
-			"monthly": "Aylık",
-			"custom": "Özel",
-			"pay_now": "Ödeme yap",
-			"donate_amount": "{amount} USD Bağış Yap",
-			"thank_you": "Bağışınız için teşekkür ederiz!",
-			"payment_failed": "Ödeme başarısız: {message}{period} Kartınızdan para çekilmedi.",
-			"donation_error": "Bağışınız işlenirken bir hata oluştu. Lütfen daha sonra tekrar deneyin.",
-			"payment_error": "Ödeme bilgileri alınırken hata oluştu. Lütfen daha sonra tekrar deneyin.",
-			"donation_notice_official": "Bu bağışlarınız, resmi VERT uygulamasına (vert.sh) gider ve projenin gelişimini desteklemeye yardımcı olur.",
-			"donation_notice_unofficial": "Bu bağışlarınız, kullanmakta olduğunu VERT uygulamasının sahibine gider. Resmi VERT geliştiricilerini desteklemek istiyorsanız lütfen [official_link]vert.sh[/official_link] adresini ziyaret edin."
+			"source": "GitHub"
 		},
 		"credits": {
 			"title": "Katkıda bulunanlar",
-			"contact_team": "Geliştirme ekibiyle iletişime geçmek isterseniz, \"Bağlantılar\" kısmında bulunan e-posta adresini kullanabilirsiniz.",
 			"notable_contributors": "Önemli katılımcılar",
 			"notable_description": "VERT'e sağladıkları büyük katkılardan dolayı bu kişilere teşekkür ederiz.",
-			"github_contributors": "GitHub katılımcıları",
-			"github_description": "Yardımcı olan herkese çok teşekkürler! [github_link]Sen de yardım etmek ister misin?[/github_link]",
-			"no_contributors": "Henüz kimse katkıda bulunmamış gibi görünüyor... [contribute_link]ilk katkıda bulunan sen ol![/contribute_link]",
 			"libraries": "Kütüphaneler",
-			"libraries_description": "Bu mükemmel kütüphaneleri yıllardır geliştirdikleri için Mediabunny (video), FFmpeg (ses, video), ImageMagick (görseller) ve Pandoc (belgeler)'a çok teşekkür ederiz. VERT, dönüştürme işlemlerini size sunmak için bu kütüphanelere güvenmektedir.",
+			"libraries_description": "Bu mükemmel kütüphaneleri yıllardır geliştirdikleri için Mediabunny (video), FFmpeg (ses, video), ImageMagick (görseller) ve Pandoc (belgeler)'a çok teşekkür ederiz. {app}, dönüştürme işlemlerini size sunmak için bu kütüphanelere güvenmektedir.",
 			"roles": {
 				"maddie": "Geliştirici; altyapı, dönüştürme işlemleri, kullanıcı arayüzü",
 				"maya": "Geliştirici; dönüştürme işlemleri, kullanıcı arayüzü",
@@ -528,9 +493,6 @@
 				"azure": "Docker ve CI desteğinin sürdürülmesi",
 				"realmy": "Eski kurucu ortak ve tasarımcı"
 			}
-		},
-		"errors": {
-			"github_contributors": "GitHub katılımcılarını yüklerken hata oluştu"
 		}
 	},
 	"workers": {
@@ -572,46 +534,25 @@
 	"privacy": {
 		"title": "Gizlilik Politikası",
 		"summary": {
-			"title": "Özet",
-			"description": "VERT'in gizlilik politikası oldukça basittir: hakkınızda hiçbir veri toplamıyoruz veya saklamıyoruz. Çerez veya takipçi kullanmıyoruz, analizler tamamen gizlidir ve tüm dönüştürmeler (videolar hariç) yerel olarak tarayıcınızda gerçekleşir. Videolar, sorun giderme amacıyla saklanması için tarafınızca açıkça izin verilmedikçe, indirildikten sonra veya bir saat içinde silinir; yalnızca sorun giderme amacıyla kullanılacaktır. VERT, web sitesini ve vertd'yi (video dönüştürme için) barındırmak için kendi bünyesinde bir Coolify uygulaması ve tamamen anonim ve toplu analizler için bir Plausible uygulaması barındırır. Bağışları işlemek için Stripe kullanıyoruz, bu da dolandırıcılığı önlemek için kullanılan bazı verileri toplayabilir.<br/><br/>Not: Bu durum yalnızca [vert_link]vert.sh[/vert_link] adresindeki resmi VERT uygulaması için geçerli olabilir; üçüncü taraf uygulamalar verilerinizi farklı şekilde işleyebilir."
+			"title": "Özet"
 		},
 		"conversions": {
-			"title": "Dönüştürmeler",
-			"description": "Çoğu dönüştürme (görüntüler, belgeler, ses) ilgili araçların (örn. ImageMagick, Pandoc, FFmpeg) WebAssembly sürümleri kullanılarak tamamen yerel olarak cihazınızda gerçekleşir. Bu, dosyalarınızın asla cihazınızdan çıkmadığı ve onlara asla erişemeyeceğimiz anlamına gelir.<br/><br/>Video dönüştürmeleri sunucularımızda gerçekleştirilir çünkü daha fazla işlem gücü gerektirirler ve henüz tarayıcıda yerel olarak hızlıca yapılması mümkün değildir. VERT ile dönüştürdüğünüz videolar, sorun giderme amacıyla saklamamız için açıkça izin vermediğiniz sürece indirildikten sonra silinir (indirilmeyen dosyalar, dönüştürme sonrası bir saatlik sürenin ardından silinir)."
-		},
-		"donations": {
-			"title": "Bağışlar",
-			"description": "Bağış toplamak için [about_link]hakkımızda[/about_link] sayfasında Stripe kullanıyoruz. Stripe, [stripe_link]gelişmiş dolandırıcılık tespiti hakkındaki belgelerinde[/stripe_link] açıklandığı gibi dolandırıcılığı önlemek için ödeme ve cihaz hakkında belirli bilgiler toplayabilir. Stripe'a yönelik harici ağ istekleri, yalnızca ödeme yapılırken gerçekleşir."
-		},
-		"conversion_errors": {
-			"title": "Dönüştürme Hataları",
-			"description": "Bir video dönüştürme işlemi başarısız olduğunda, sorunu teşhis etmemize yardımcı olması için bazı anonim veriler toplayabiliriz. Bu veriler şunları içerebilir:",
-			"list_job_id": "Anonimleştirilmiş dosya adı olan iş ID'si",
-			"list_format_from": "Dönüştürdüğünüz kaynak format",
-			"list_format_to": "Dönüştürdüğünüz hedef format",
-			"list_stderr": "Dönüştürme işleminizin FFmpeg stderr çıktısı (hata mesajı)",
-			"list_video": "Gerçek video dosyası (açıkça izin verilmişse)",
-			"footer": "bu bilgiler yalnızca dönüştürme sorunlarını teşhis etmek amacıyla kullanılır. Gerçek video dosyası yalnızca bize izin verirseniz toplanır ve bu dosya yalnızca sorun giderme amacıyla kullanılır."
+			"title": "Dönüştürmeler"
 		},
 		"analytics": {
-			"title": "Analitik",
-			"description": "Tamamen anonim ve toplu analizler için kendi bünyemizde barındırdığımız bir Plausible uygulaması kullanıyoruz. Plausible çerez kullanmaz ve tüm ana gizlilik düzenlemelerine (GDPR/CCPA/PECR) uygundur. [settings_link]ayarlar[/settings_link] içindeki \"Gizlilik ve veriler\" bölümünden analizlerden çıkabilir ve Plausible'ın gizlilik uygulamaları hakkında daha fazla bilgiyi [plausible_link]buradan[/plausible_link] okuyabilirsiniz."
+			"title": "Analitik"
 		},
 		"debugging": {
-			"title": "Hata Ayıklama",
-			"description": "Sunucu video dönüştürme (vertd) hataları ve Plausible ile toplanan anonim analizler dışında, hata ayıklama amaçlı olanlar da dahil olmak üzere hiçbir nedenle ek veri toplamıyoruz. Yukarıda belirtildiği gibi, video dosyaları yalnızca sunucu video dönüştürmeleri için bize açıkça izin verdiğiniz durumlarda saklanır.<br><br>Bir hata bildirmek isterseniz, [settings_link]ayarlar[/settings_link] sayfasındaki \"Gizlilik & kişisel veriler\" bölümünde bulunan \"Hata ayıklama araçları\"nı kullanarak geliştiricilere göndermek üzere günlük kayıtlarınızı ve asgari sistem ile tarayıcı bilgilerinizi içeren bir rapor oluşturabilirsiniz. Bu rapor dosya adlarını, formatları ve dönüştürmelerinizle ilgili diğer bilgileri içerebilir; ancak bu araçları kullandığınızda hiçbir kişisel veri otomatik olarak toplanmaz veya iletilmez."
+			"title": "Hata Ayıklama"
 		},
 		"local_storage": {
-			"title": "Yerel Depolama",
-			"description": "Ayarlarınızı kaydetmek için tarayıcınızın yerel depolama alanını (local storage) ve tekrarlanan GitHub API isteklerini azaltmak için \"Hakkımızda\" bölümündeki GitHub katkıda bulunanlar listesini geçici olarak depolamak için tarayıcınızın oturum depolama alanını (session storage) kullanıyoruz. Hiçbir kişisel veri saklanmaz veya iletilmez.<br/><br/>Kullandığımız dönüştürme araçlarının (FFmpeg, ImageMagick, Pandoc) WebAssembly sürümleri de web sitesini ilk ziyaret ettiğinizde tarayıcınızda yerel olarak saklanır, böylece her ziyarette bunları yeniden indirmeniz gerekmez. Hiçbir kişisel veri saklanmaz veya iletilmez. Bu verileri istediğiniz zaman [settings_link]ayarlar[/settings_link] içindeki \"Gizlilik ve veriler\" bölümünden görüntüleyebilir veya silebilirsiniz."
+			"title": "Yerel Depolama"
 		},
 		"contact": {
-			"title": "İletişim",
-			"description": "Sorularınız için bize e-posta gönderin: [email_link]hello@vert.sh[/email_link]. Üçüncü taraf bir VERT uygulaması kullanıyorsanız, lütfen bunun yerine o uygulamanın barındırıcısıyla iletişime geçin."
-		},
-		"last_updated": "Son güncelleme: 29 Ekim 2025"
+			"title": "İletişim"
+		}
 	},
 	"toast": {
-		"insecure_context": "VERT'i güvenli olmayan bir bağlantıda ziyaret ediyorsunuz (örneğin HTTPS yerine HTTP üzerinden erişim). Bazı özellikler beklendiği gibi çalışmayabilir."
+		"insecure_context": "{app}'i güvenli olmayan bir bağlantıda ziyaret ediyorsunuz (örneğin HTTPS yerine HTTP üzerinden erişim). Bazı özellikler beklendiği gibi çalışmayabilir."
 	}
 }

@@ -12,7 +12,11 @@ import { processAnimation } from "#lib/converters/ffmpeg/video/magick.animated";
 import { m } from "#lib/paraglide/messages";
 import { addDialog } from "#lib/store/DialogProvider";
 import { MAX_ARRAY_BUFFER_SIZE } from "#lib/store/index.svelte";
-import { conversionConcurrency } from "#lib/util/consts";
+import {
+	APP_NAME,
+	conversionConcurrency,
+	DEFAULT_FILENAME_FORMAT,
+} from "#lib/util/consts";
 import { formatError } from "#lib/util/error";
 import { formatFilename } from "#lib/util/file";
 import { error, log } from "#lib/util/logger.svelte";
@@ -982,7 +986,8 @@ export class VertFile {
 		if (!to.startsWith(".")) to = `.${to}`;
 
 		const settings = readSettings<{ filenameFormat?: string }>();
-		const filenameFormat = settings.filenameFormat || "VERT_%name%";
+		const filenameFormat =
+			settings.filenameFormat || DEFAULT_FILENAME_FORMAT;
 
 		const filename = `${formatFilename(filenameFormat, this.file)}${to}`;
 		const resultFile = this.result.file;
@@ -1010,7 +1015,7 @@ export class VertFile {
 					suggestedName: filename,
 					types: [
 						{
-							description: "The VERT converted file",
+							description: `The ${APP_NAME} converted file`,
 							accept: { "application/octet-stream": [`.${ext}`] },
 						},
 					],

@@ -1,4 +1,5 @@
 import type { ConversionSpeed } from "#lib/converters/vertd/vertd.svelte";
+import { DEFAULT_FILENAME_FORMAT } from "#lib/util/consts";
 import { readSettings } from "#lib/util/settings";
 import { PUB_VERTD_URL } from "$app/env/public";
 import { SvelteMap } from "svelte/reactivity";
@@ -36,7 +37,7 @@ export class Settings {
 	public static instance = new Settings();
 
 	public settings: ISettings = $state({
-		filenameFormat: "VERT_%name%",
+		filenameFormat: DEFAULT_FILENAME_FORMAT,
 		defaultFormat: {
 			image: ".png",
 			video: ".mp4",
@@ -46,7 +47,7 @@ export class Settings {
 		useDefaultFormat: false,
 		metadata: true,
 		fileTypeDetection: true,
-		plausible: true,
+		plausible: false, // analytics are removed in this copy; key kept for saved settings
 		vertdURL: PUB_VERTD_URL,
 		vertdSpeed: "slow",
 		vertdBlockedHashes: new SvelteMap<string, Date[]>(),

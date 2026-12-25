@@ -3,22 +3,18 @@
 	import {
 		BugIcon,
 		ChartColumnIcon,
-		PauseIcon,
-		PlayIcon,
 		RefreshCwIcon,
 		TrashIcon,
 	} from "@lucide/svelte";
 	import type { ISettings } from "./index.svelte";
 	import { effects } from "#lib/store/index.svelte";
 	import { m } from "#lib/paraglide/messages";
-	import { link, sanitize } from "#lib/store/index.svelte";
 	import { swManager, type CacheInfo } from "#lib/util/sw";
 	import { onMount } from "svelte";
 	import { error } from "#lib/util/logger.svelte";
 	import { ToastManager } from "#lib/util/toast.svelte";
-	import { DISABLE_ALL_EXTERNAL_REQUESTS } from "#lib/util/consts";
+	import { APP_NAME } from "#lib/util/consts";
 	import { addDialog } from "#lib/store/DialogProvider";
-	import { PUB_PLAUSIBLE_URL } from "$app/env/public";
 	import { resolve } from "$app/paths";
 	import clsx from "clsx";
 
@@ -198,59 +194,6 @@
 			{m["settings.privacy.title"]()}
 		</h2>
 		<div class="flex flex-col gap-8">
-			{#if !DISABLE_ALL_EXTERNAL_REQUESTS && PUB_PLAUSIBLE_URL}
-				<div class="flex flex-col gap-4">
-					<div class="flex flex-col gap-2">
-						<p class="text-base font-bold">
-							{m["settings.privacy.plausible.title"]()}
-						</p>
-						<p class="text-sm font-normal text-muted">
-							{@html sanitize(
-								link(
-									["plausible_link", "analytics_link"],
-									m[
-										"settings.privacy.plausible.description"
-									](),
-									[
-										"https://plausible.io/privacy-focused-web-analytics",
-										"https://ats.vert.sh/vert.sh",
-									],
-								),
-							)}
-						</p>
-					</div>
-					<div class="flex w-full flex-col gap-3">
-						<div class="flex w-full gap-3">
-							<button
-								onclick={() => (settings.plausible = true)}
-								class={clsx(
-									"btn flex flex-1 items-center justify-center rounded-lg p-4 text-black dynadark:text-white",
-									!$effects && "!scale-100",
-									settings.plausible && "selected",
-								)}
-							>
-								<PlayIcon size="24" class="mr-2 inline-block" />
-								{m["settings.privacy.plausible.opt_in"]()}
-							</button>
-
-							<button
-								onclick={() => (settings.plausible = false)}
-								class={clsx(
-									"btn flex flex-1 items-center justify-center rounded-lg p-4 text-black dynadark:text-white",
-									!$effects && "!scale-100",
-									!settings.plausible && "selected",
-								)}
-							>
-								<PauseIcon
-									size="24"
-									class="mr-2 inline-block"
-								/>
-								{m["settings.privacy.plausible.opt_out"]()}
-							</button>
-						</div>
-					</div>
-				</div>
-			{/if}
 			<div class="flex flex-col gap-4">
 				<div class="flex flex-col gap-2">
 					<p class="text-base font-bold">
@@ -324,7 +267,9 @@
 						{m["settings.privacy.site_data.title"]()}
 					</p>
 					<p class="text-sm font-normal text-muted">
-						{m["settings.privacy.site_data.description"]()}
+						{m["settings.privacy.site_data.description"]({
+							app: APP_NAME,
+						})}
 					</p>
 				</div>
 

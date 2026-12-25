@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Panel from "#lib/components/visual/Panel.svelte";
+	import { APP_NAME } from "#lib/util/consts";
 	import {
 		theme,
 		effects,
@@ -188,7 +189,9 @@
 							(Language){/if}
 					</p>
 					<p class="text-sm font-normal italic text-muted">
-						{m["settings.appearance.language.description"]()}
+						{m["settings.appearance.language.description"]({
+							app: APP_NAME,
+						})}
 					</p>
 				</div>
 				<div class="flex w-full flex-col gap-3">

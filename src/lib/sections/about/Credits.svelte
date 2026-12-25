@@ -1,15 +1,12 @@
 <script lang="ts">
 	import Panel from "#lib/components/visual/Panel.svelte";
 	import { HeartHandshakeIcon } from "@lucide/svelte";
-	import {
-		DISABLE_ALL_EXTERNAL_REQUESTS,
-		GITHUB_URL_VERT,
-	} from "#lib/util/consts";
+	import { APP_NAME, GITHUB_URL_VERT } from "#lib/util/consts";
 	import { m } from "#lib/paraglide/messages";
 	import { link, sanitize } from "#lib/store/index.svelte";
 	import { clsx } from "clsx";
 
-	let { mainContribs, notableContribs, ghContribs } = $props();
+	let { mainContribs, notableContribs } = $props();
 </script>
 
 {#snippet contributor(
@@ -64,7 +61,14 @@
 	</h2>
 
 	<p class="-mb-3 -mt-4 text-lg font-black">
-		{m["about.credits.contact_team"]()}
+		{@html sanitize(
+			link(
+				"vert_link",
+				m["about.credits.upstream"]({ app: APP_NAME }),
+				GITHUB_URL_VERT,
+				true,
+			),
+		)}
 	</p>
 
 	<!-- Main contributors -->
@@ -96,52 +100,13 @@
 			</div>
 		</div>
 
-		<!-- GitHub contributors -->
-		{#if !DISABLE_ALL_EXTERNAL_REQUESTS}
-			<div class="flex flex-col gap-4">
-				<div class="flex flex-col gap-1">
-					<h2 class="text-base font-bold">
-						{m["about.credits.github_contributors"]()}
-					</h2>
-					{#if ghContribs && ghContribs.length > 0}
-						<p class="text-base font-normal text-muted">
-							{@html sanitize(
-								link(
-									"github_link",
-									m["about.credits.github_description"](),
-									GITHUB_URL_VERT,
-									true,
-								),
-							)}
-						</p>
-					{:else}
-						<p class="text-base font-normal italic text-muted">
-							{@html sanitize(
-								link(
-									"contribute_link",
-									m["about.credits.no_contributors"](),
-									GITHUB_URL_VERT,
-									true,
-								),
-							)}
-						</p>
-					{/if}
-				</div>
-
-				{#if ghContribs && ghContribs.length > 0}
-					<div class="flex flex-row flex-wrap gap-2">
-						{#each ghContribs as contrib (contrib.github)}
-							{@const { name, github, avatar } = contrib}
-							{@render contributor(name, github, avatar)}
-						{/each}
-					</div>
-				{/if}
-			</div>
-
-			<h2 class="-mb-2 mt-2">{m["about.credits.libraries"]()}</h2>
+		<div class="flex flex-col gap-2">
+			<h2 class="text-base font-bold">
+				{m["about.credits.libraries"]()}
+			</h2>
 			<p class="font-normal">
-				{m["about.credits.libraries_description"]()}
+				{m["about.credits.libraries_description"]({ app: APP_NAME })}
 			</p>
-		{/if}
+		</div>
 	</div>
 </Panel>

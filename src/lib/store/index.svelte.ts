@@ -11,7 +11,11 @@ import { vertdFetch } from "#lib/converters/vertd/vertd.svelte";
 import { m } from "#lib/paraglide/messages";
 import { baseLocale, setLocale } from "#lib/paraglide/runtime";
 import { VertFile } from "#lib/types";
-import { conversionConcurrency, GB } from "#lib/util/consts";
+import {
+	conversionConcurrency,
+	DEFAULT_FILENAME_FORMAT,
+	GB,
+} from "#lib/util/consts";
 import { formatError } from "#lib/util/error";
 import { formatFilename } from "#lib/util/file";
 import { error, log } from "#lib/util/logger.svelte";
@@ -763,7 +767,8 @@ class Files {
 		const url = URL.createObjectURL(blob);
 
 		const settings = readSettings<{ filenameFormat?: string }>();
-		const filenameFormat = settings.filenameFormat || "VERT_%name%";
+		const filenameFormat =
+			settings.filenameFormat || DEFAULT_FILENAME_FORMAT;
 
 		const a = document.createElement("a");
 		a.href = url;

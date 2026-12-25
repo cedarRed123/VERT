@@ -4,14 +4,12 @@ export const variables = defineEnvVars({
 	PUB_HOSTNAME: {
 		public: true,
 		static: true,
-		description:
-			"The hostname used for analytics tracking (currently only used by Plausible).",
+		description: "Unused: analytics are removed in this copy.",
 	},
 	PUB_PLAUSIBLE_URL: {
 		public: true,
 		static: true,
-		description:
-			"URL for your Plausible Analytics instance (leave empty to disable analytics).",
+		description: "Unused: analytics are removed in this copy.",
 	},
 	PUB_ENV: {
 		public: true,
@@ -23,7 +21,7 @@ export const variables = defineEnvVars({
 		public: true,
 		static: true,
 		description:
-			"URL of the vertd daemon for video conversion (default: official VERT instance).",
+			"URL of your own vertd daemon for server video conversion (empty: none).",
 	},
 	PUB_DISABLE_ALL_EXTERNAL_REQUESTS: {
 		public: true,
@@ -41,18 +39,18 @@ export const variables = defineEnvVars({
 		public: true,
 		static: true,
 		description:
-			"Base URL of the VERT worker (office, PDF and target-size video). Leave empty to turn the worker off.",
+			"Base URL of the conversion worker (office, PDF and target-size video). Leave empty to turn the worker off.",
 	},
 	PUB_DONATION_URL: {
 		public: true,
 		static: true,
 		description:
-			"Stripe donation settings. Please keep these values the same, they support VERT's development!",
+			"Unused: the upstream donation page is removed in this copy.",
 	},
 	PUB_STRIPE_KEY: {
 		public: true,
 		static: true,
 		description:
-			"Stripe donation settings. Please keep these values the same, they support VERT's development!",
+			"Unused: the upstream donation page is removed in this copy.",
 	},
 });

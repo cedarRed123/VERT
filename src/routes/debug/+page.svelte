@@ -27,7 +27,7 @@
 	import { effects } from "#lib/store/index.svelte";
 	import { ToastManager } from "#lib/util/toast.svelte";
 	import { swManager, type CacheInfo } from "#lib/util/sw";
-	import { DISABLE_ALL_EXTERNAL_REQUESTS } from "#lib/util/consts";
+	import { APP_NAME, DISABLE_ALL_EXTERNAL_REQUESTS } from "#lib/util/consts";
 	import {
 		buildReport,
 		downloadText,
@@ -111,7 +111,7 @@
 
 	function downloadReport() {
 		downloadText(
-			`vert-report-${formatFileStamp()}.txt`,
+			`${APP_NAME.toLowerCase()}-report-${formatFileStamp()}.txt`,
 			buildReport(systemInfo),
 		);
 		ToastManager.add({

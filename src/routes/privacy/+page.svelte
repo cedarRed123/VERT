@@ -2,6 +2,7 @@
 	import { m } from "#lib/paraglide/messages";
 	import { link, sanitize } from "#lib/store/index.svelte";
 	import { ShieldCheckIcon } from "@lucide/svelte";
+	import { APP_NAME } from "#lib/util/consts";
 </script>
 
 <div class="flex h-full flex-col items-center">
@@ -17,12 +18,7 @@
 			<h2 class="mb-3 text-2xl">{m["privacy.summary.title"]()}</h2>
 			<p class="mb-4">
 				{@html sanitize(
-					link(
-						["vert_link"],
-						m["privacy.summary.description"](),
-						["https://vert.sh"],
-						[true],
-					),
+					m["privacy.summary.description"]({ app: APP_NAME }),
 				)}
 			</p>
 
@@ -31,49 +27,9 @@
 				{@html sanitize(m["privacy.conversions.description"]())}
 			</p>
 
-			<h2 class="mb-3 text-2xl">{m["privacy.donations.title"]()}</h2>
-			<p class="mb-4">
-				{@html sanitize(
-					link(
-						["about_link", "stripe_link"],
-						m["privacy.donations.description"](),
-						[
-							"/about",
-							"https://stripe.com/docs/disputes/prevention/advanced-fraud-detection",
-						],
-						[false, true],
-					),
-				)}
-			</p>
-
-			<h2 class="mb-3 text-2xl">
-				{m["privacy.conversion_errors.title"]()}
-			</h2>
-			<div class="mb-4">
-				{m["privacy.conversion_errors.description"]()}
-				<ul class="mb-2 mt-2 list-inside list-disc">
-					<li>{m["privacy.conversion_errors.list_job_id"]()}</li>
-					<li>{m["privacy.conversion_errors.list_format_from"]()}</li>
-					<li>{m["privacy.conversion_errors.list_format_to"]()}</li>
-					<li>{m["privacy.conversion_errors.list_stderr"]()}</li>
-					<li>{m["privacy.conversion_errors.list_video"]()}</li>
-				</ul>
-				{m["privacy.conversion_errors.footer"]()}
-			</div>
-
 			<h2 class="mb-2 mt-4 text-2xl">{m["privacy.analytics.title"]()}</h2>
 			<p class="mb-4">
-				{@html sanitize(
-					link(
-						["settings_link", "plausible_link"],
-						m["privacy.analytics.description"](),
-						[
-							"/settings",
-							"https://plausible.io/privacy-focused-web-analytics",
-						],
-						[false, true],
-					),
-				)}
+				{m["privacy.analytics.description"]({ app: APP_NAME })}
 			</p>
 
 			<h2 class="mb-2 mt-4 text-2xl">{m["privacy.debugging.title"]()}</h2>
@@ -102,14 +58,7 @@
 
 			<h2 class="mb-2 mt-4 text-2xl">{m["privacy.contact.title"]()}</h2>
 			<p class="mb-0">
-				{@html sanitize(
-					link(
-						["email_link"],
-						m["privacy.contact.description"](),
-						["mailto:hello@vert.sh"],
-						[false],
-					),
-				)}
+				{m["privacy.contact.description"]()}
 			</p>
 
 			<p class="mt-6 text-sm text-muted">{m["privacy.last_updated"]()}</p>
