@@ -8,6 +8,15 @@ const normalize = (format: string) =>
 	(format.startsWith(".") ? format.slice(1) : format).toLowerCase();
 
 export const FORMAT_ENGINES: Record<string, string[]> = {
+	// office formats VERT's Pandoc build doesn't cover: the worker (LibreOffice) handles them
+	xls: ["worker"],
+	xlsx: ["worker"],
+	ods: ["worker"],
+	ppt: ["worker"],
+	pptx: ["worker"],
+	odp: ["worker"],
+	pdf: ["worker"],
+
 	// images - prefer libvips for speed & memory efficiency, then ImageMagick
 	png: ["libvips", "imagemagick"],
 	jpg: ["libvips", "imagemagick"],

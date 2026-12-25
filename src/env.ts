@@ -37,6 +37,12 @@ export const variables = defineEnvVars({
 		description:
 			"Set to true to disable blocking video conversions of a file after repeated failures.",
 	},
+	PUB_WORKER_URL: {
+		public: true,
+		static: true,
+		description:
+			"Base URL of the VERT worker (office, PDF and target-size video). Leave empty to turn the worker off.",
+	},
 	PUB_DONATION_URL: {
 		public: true,
 		static: true,
