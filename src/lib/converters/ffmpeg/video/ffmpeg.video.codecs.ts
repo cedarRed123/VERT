@@ -241,11 +241,16 @@ const encoderPreset = (
 };
 
 // converter/speed.rs `ConversionSpeed::to_args`
+// CRF 18 is visually lossless for H.264/HEVC and near lossless for VP9/AV1.
+export const NEAR_LOSSLESS_CRF = 18;
+const CRF_ENCODERS = new Set(["libx264", "libx265", "libvpx-vp9", "libaom-av1"]);
+
 export const speedArgs = (
 	level: number,
 	encoder: string,
 	toFormat: string,
 	bitrate: number,
+	crf?: boolean,
 ): string[] => {
 	if (encoder === "copy") return [];
 
@@ -256,7 +261,14 @@ export const speedArgs = (
 	if (normalize(toFormat) === "webp" && encoder === "libwebp")
 		args.push("-lossless", level >= 3 ? "1" : "0");
 
-	if (normalize(toFormat) !== "gif") args.push("-b:v", String(bitrate));
+	if (crf && CRF_ENCODERS.has(encoder)) {
+		// constant quality: no bitrate target. VP9 and AV1 need -b:v 0 for CRF mode.
+		args.push("-crf", String(NEAR_LOSSLESS_CRF));
+		if (encoder === "libvpx-vp9" || encoder === "libaom-av1")
+			args.push("-b:v", "0");
+	} else if (normalize(toFormat) !== "gif") {
+		args.push("-b:v", String(bitrate));
+	}
 
 	return args;
 };

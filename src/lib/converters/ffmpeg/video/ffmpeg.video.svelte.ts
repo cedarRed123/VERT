@@ -605,12 +605,14 @@ export class FFmpegVideoConverter extends BaseFFmpegConverter {
 			const videoBitrate = userVideoBitrate
 				? Number(userVideoBitrate) * 1000
 				: applied.bitrate;
+			// no user bitrate: near-lossless CRF instead of the resolution-based bitrate
+			const useCrf = !userVideoBitrate;
 
 			const level = speedRangeToLevel(
 				Number(settings.ffmpegVideoSpeed ?? 2),
 			);
 			result.push(
-				...speedArgs(level, videoEncoder, toFormat, videoBitrate),
+				...speedArgs(level, videoEncoder, toFormat, videoBitrate, useCrf),
 			);
 		}
 

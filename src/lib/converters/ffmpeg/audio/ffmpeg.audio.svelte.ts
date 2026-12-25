@@ -434,11 +434,21 @@ export class FFmpegConverter extends BaseFFmpegConverter {
 		const { audio: audioCodec } = getCodecs(to, isAlac);
 		if (m4a && keepMetadata) extraArgs.push("-c:v", "copy"); // for album art
 
+		// Lossless by default: copy the stream when the codec and container already fit.
+		// Lossy outputs without a user bitrate get a high default.
+		const streamCopy = canCopyAudio(inputFormat, outputFormat, isAlac, settings);
+		if (streamCopy) {
+			audioBitrateArgs = [];
+			this.log("stream copy: audio codec already matches the output");
+		} else if (!userBitrate && NEAR_LOSSLESS_AUDIO_KBPS[to]) {
+			audioBitrateArgs = ["-b:a", `${NEAR_LOSSLESS_AUDIO_KBPS[to]}k`];
+		}
+
 		return [
 			"-i",
 			"input",
 			"-c:a",
-			audioCodec,
+			streamCopy ? "copy" : audioCodec,
 			...metadataArgs,
 			...audioBitrateArgs,
 			...sampleRateArgs,
@@ -450,6 +460,41 @@ export class FFmpegConverter extends BaseFFmpegConverter {
 		];
 	}
 }
+
+// codec family of each container, for deciding when the stream can be copied
+const AUDIO_FAMILY: Record<string, string> = {
+	m4a: "aac",
+	aac: "aac",
+	mp3: "mp3",
+	flac: "flac",
+	wav: "pcm",
+	opus: "opus",
+};
+
+// default bitrates (kbit/s) for lossy outputs when the user doesn't pick one
+const NEAR_LOSSLESS_AUDIO_KBPS: Record<string, number> = {
+	".mp3": 320,
+	".m4a": 256,
+	".aac": 256,
+};
+
+const canCopyAudio = (
+	inputFormat: string,
+	outputFormat: string,
+	isAlac: boolean,
+	settings: ConversionSettings,
+): boolean => {
+	if (isAlac) return false;
+	const empty = (v: unknown) => v === undefined || v === null || v === "" || v === "auto";
+	if (!(empty(settings.bitrate) && empty(settings.sampleRate) && empty(settings.channels)))
+		return false;
+	// same container, or ADTS AAC into M4A (the MP4 muxer adds the bitstream filter)
+	const sameContainer = inputFormat === outputFormat;
+	const adtsToM4a = inputFormat === "aac" && outputFormat === "m4a";
+	if (!sameContainer && !adtsToM4a) return false;
+	const family = AUDIO_FAMILY[inputFormat];
+	return !!family && family === AUDIO_FAMILY[outputFormat];
+};
 
 const parseChannels = (value: ConversionSettings[string]): number | null => {
 	const text = String(value ?? "").trim();
