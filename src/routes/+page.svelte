@@ -293,9 +293,11 @@
 											class="tems-center flex justify-center gap-2"
 										>
 											<CheckIcon size="20" />
-											{m[
-												"upload.cards.local_supported"
-											]()}
+											{key === "Documents"
+												? m[
+														"upload.cards.video_server_processing"
+													]()
+												: m["upload.cards.local_supported"]()}
 										</p>
 									{/if}
 									<p>

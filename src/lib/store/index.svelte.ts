@@ -745,37 +745,39 @@ class Files {
 			dlFiles.push({
 				name: filename,
 				lastModified: Date.now(),
-				input: result.file.stream(),
+				file: result.file,
 			});
 		}
 
-		const { downloadZip } = await import("client-zip");
 		const size = (totalSize / (1024 * 1024)).toFixed(2);
+		const shareFiles = dlFiles.map(
+			(f) => new File([f.file], f.name, { type: f.file.type }),
+		);
+		// iOS Safari ignores repeated download clicks and opens a preview instead,
+		// so on devices that can share files, hand them all to the share sheet.
+		if (shareFiles.length > 1 && navigator.canShare?.({ files: shareFiles })) {
+			try {
+				await navigator.share({ files: shareFiles, title: "Chrysalis" });
+				return;
+			} catch (err) {
+				if (err instanceof DOMException && err.name === "AbortError") return;
+			}
+		}
 		log(
 			["files"],
-			`adding ${dlFiles.length} files into zip (size: ${size}MB)...`,
+			`downloading ${shareFiles.length} files separately (size: ${size}MB)...`,
 		);
-		ToastManager.add({
-			type: "info",
-			message: m["convert.panel.download_all_toast"]({
-				count: dlFiles.length,
-				size,
-			}),
-		});
-		const blob = await downloadZip(dlFiles, "converted.zip").blob();
-
-		const url = URL.createObjectURL(blob);
-
-		const settings = readSettings<{ filenameFormat?: string }>();
-		const filenameFormat =
-			settings.filenameFormat || DEFAULT_FILENAME_FORMAT;
-
-		const a = document.createElement("a");
-		a.href = url;
-		a.download = `${formatFilename(filenameFormat, "Multi")}.zip`;
-		a.click();
-		URL.revokeObjectURL(url);
-		a.remove();
+		for (const f of shareFiles) {
+			const url = URL.createObjectURL(f);
+			const a = document.createElement("a");
+			a.href = url;
+			a.download = f.name;
+			document.body.appendChild(a);
+			a.click();
+			a.remove();
+			setTimeout(() => URL.revokeObjectURL(url), 4000);
+			await new Promise((r) => setTimeout(r, 300));
+		}
 	}
 }
 

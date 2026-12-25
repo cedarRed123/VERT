@@ -70,6 +70,12 @@
 		return vertFile.isZip() ? availableConverters : supportedConverters;
 	};
 
+	// Converters that run on a server (the worker and vertd) are labelled as such,
+	// everything else runs in the browser.
+	const SERVER_CONVERTERS = new Set(["worker", "vertd"]);
+	const placementLabel = (name: string) =>
+		SERVER_CONVERTERS.has(name) ? `Server: ${name}` : `Local: ${name}`;
+
 	const getValidConverter = (vertFile: VertFile, converterName?: string) => {
 		const available = getAvailableConverters(vertFile);
 		const name = converterName || vertFile.conversionSettings.converter;
@@ -428,7 +434,7 @@
 											settings.converter = converter.name;
 										}}
 									>
-										{converter.name}{variantLabel
+										{placementLabel(converter.name)}{variantLabel
 											? ` (${variantLabel})`
 											: ""}
 									</button>
