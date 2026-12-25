@@ -18,7 +18,11 @@
 	import { onMount } from "svelte";
 	import type { WorkerStatus } from "#lib/converters/converter.svelte";
 	import { sanitize } from "#lib/store/index.svelte";
-	import { DISABLE_ALL_EXTERNAL_REQUESTS } from "#lib/util/consts";
+	import {
+		APP_NAME,
+		DISABLE_ALL_EXTERNAL_REQUESTS,
+		GITHUB_URL_SOURCE,
+	} from "#lib/util/consts";
 
 	const getSupportedFormats = (name: string) =>
 		converters
@@ -184,7 +188,7 @@
 				<p
 					class="px-5 text-lg font-normal text-black text-muted dynadark:text-muted md:p-0 md:text-xl"
 				>
-					{m["upload.subtitle"]()}
+					{m["upload.subtitle"]({ app: APP_NAME })}
 				</p>
 			</div>
 			<div class="h-72 w-full flex-grow">
@@ -196,7 +200,9 @@
 	<hr />
 
 	<div class="mt-10 md:mt-16">
-		<h2 class="text-center text-4xl">{m["upload.cards.title"]()}</h2>
+		<h2 class="text-center text-4xl">
+			{m["upload.cards.title"]({ app: APP_NAME })}
+		</h2>
 
 		<div class="mt-8 flex flex-col gap-4 md:flex-row">
 			{#if browser}
@@ -241,13 +247,13 @@
 											<Tooltip
 												text={m[
 													"upload.tooltip.video_server_processing"
-												]()}
+												]({ app: APP_NAME })}
 											>
 												<span>
 													<a
-														href="https://github.com/VERT-sh/VERT/blob/main/docs/VIDEO_CONVERSION.md"
+														href="{GITHUB_URL_SOURCE}/blob/main/docs/VIDEO_CONVERSION.md"
 														target="_blank"
-														rel="noopener noreferrer"
+														rel="external noopener noreferrer"
 													>
 														{m[
 															"upload.cards.video_server_processing"

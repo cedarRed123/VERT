@@ -1,13 +1,7 @@
 import { getVertdLimit } from "#lib/store/index.svelte";
 import { error, log } from "#lib/util/logger.svelte";
-import { PUB_VERTD_URL } from "$app/env/public";
 import { writable } from "svelte/store";
 import { Settings } from "./index.svelte";
-
-const LOCATIONS = [
-	{ url: "https://eu.vertd.vert.sh" },
-	{ url: "https://usa.vertd.vert.sh" },
-];
 
 export type VertdInner =
 	{ type: "auto" } | { type: "eu" } | { type: "us" } | { type: "custom" };
@@ -58,8 +52,10 @@ export const normalizeVertdUrl = (value: string): string => {
 export class VertdInstance {
 	public static instance = new VertdInstance();
 
+	// this private copy has no public vertd servers: always use the configured URL.
+	// "auto", "eu" and "us" are kept in the type so saved settings still parse.
 	private inner = $state<VertdInner>({
-		type: "auto",
+		type: "custom",
 	});
 
 	public save() {
@@ -69,21 +65,13 @@ export class VertdInstance {
 	public load() {
 		const ls = localStorage.getItem("vertdInstance");
 
-		// if custom vertd url and no saved setting, default to the custom url
-		if (!ls) {
-			const isCustomUrl =
-				PUB_VERTD_URL && PUB_VERTD_URL !== "https://vertd.vert.sh";
-			if (isCustomUrl) {
-				this.inner = { type: "custom" };
-				return;
-			}
-		}
-
 		if (!ls) return;
 		const inner: VertdInner = JSON.parse(ls);
 		this.inner = {
 			...this.inner,
 			...inner,
+			// upstream's public servers are not used by this copy
+			type: "custom",
 		};
 	}
 
@@ -97,67 +85,7 @@ export class VertdInstance {
 	}
 
 	public async url() {
-		const latency = async (url: string) => {
-			try {
-				const start = performance.now();
-				await fetch(url, {
-					method: "GET",
-					cache: "no-store",
-					mode: "cors",
-					headers: getVertdCustomHeaders(),
-				});
-				return performance.now() - start;
-			} catch {
-				return Number.POSITIVE_INFINITY;
-			}
-		};
-
-		switch (this.inner.type) {
-			case "auto": {
-				const results = await Promise.all(
-					LOCATIONS.map(async ({ url }) => ({
-						url,
-						latency: await latency(url),
-					})),
-				);
-
-				const fastest = results
-					.filter((result) => Number.isFinite(result.latency))
-					.sort((a, b) => a.latency - b.latency)[0];
-
-				const latencySummary = results
-					.map(
-						(result) =>
-							`${result.url} = ${Number.isFinite(result.latency) ? `${result.latency.toFixed(2)}ms` : "unreachable"}`,
-					)
-					.join("\n");
-				log(
-					["settings", "vertd"],
-					`vertd latency results: ${latencySummary}`,
-				);
-
-				if (fastest) return fastest.url;
-
-				// if none are reachable, fall back to custom
-				if (!Settings.instance.settings.vertdURL.trim())
-					throw new Error(
-						"No reachable vertd server and no custom URL configured",
-					);
-				return normalizeVertdUrl(Settings.instance.settings.vertdURL);
-			}
-
-			case "eu": {
-				return "https://eu.vertd.vert.sh";
-			}
-
-			case "us": {
-				return "https://usa.vertd.vert.sh";
-			}
-
-			case "custom": {
-				return normalizeVertdUrl(Settings.instance.settings.vertdURL);
-			}
-		}
+		return normalizeVertdUrl(Settings.instance.settings.vertdURL);
 	}
 }
 

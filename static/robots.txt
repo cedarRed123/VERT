@@ -1,4 +1,3 @@
+# Private copy behind a login: keep it out of search engines.
 User-agent: *
-Allow: /
-
-Sitemap: https://vert.sh/sitemap.xml
+Disallow: /

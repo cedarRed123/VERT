@@ -1,17 +1,8 @@
 <script lang="ts">
 	import Panel from "#lib/components/visual/Panel.svelte";
-	import {
-		CONTACT_EMAIL,
-		DISCORD_URL,
-		GITHUB_URL_VERT,
-	} from "#lib/util/consts";
+	import { GITHUB_URL_SOURCE, GITHUB_URL_VERT } from "#lib/util/consts";
 	import { effects } from "#lib/store/index.svelte";
-	import {
-		CodeXmlIcon,
-		LinkIcon,
-		MailIcon,
-		MessageCircleMoreIcon,
-	} from "@lucide/svelte";
+	import { CodeXmlIcon, GitForkIcon, LinkIcon } from "@lucide/svelte";
 	import clsx from "clsx";
 	import { m } from "#lib/paraglide/messages";
 </script>
@@ -25,42 +16,30 @@
 		</div>
 		{m["about.resources.title"]()}
 	</h2>
-	<div class="flex gap-3">
+	<div class="flex flex-col gap-3 sm:flex-row">
 		<a
-			href={DISCORD_URL}
+			href={GITHUB_URL_SOURCE}
 			target="_blank"
 			rel="external noopener noreferrer"
 			class={clsx(
-				"btn flex flex-1 items-center justify-center gap-2 rounded-full bg-button p-4 text-black dynadark:text-white",
+				"btn flex flex-1 items-center justify-center gap-2 rounded-full bg-button p-4 text-center text-black dynadark:text-white",
 				!$effects && "!scale-100",
 			)}
 		>
-			<MessageCircleMoreIcon size="24" class="mr-2 inline-block" />
-			{m["about.resources.discord"]()}
+			<CodeXmlIcon size="24" class="mr-2 inline-block shrink-0" />
+			{m["about.resources.source"]()}
 		</a>
 		<a
 			href={GITHUB_URL_VERT}
 			target="_blank"
 			rel="external noopener noreferrer"
 			class={clsx(
-				"btn flex flex-1 items-center justify-center gap-2 rounded-full bg-button p-4 text-black dynadark:text-white",
+				"btn flex flex-1 items-center justify-center gap-2 rounded-full bg-button p-4 text-center text-black dynadark:text-white",
 				!$effects && "!scale-100",
 			)}
 		>
-			<CodeXmlIcon size="24" class="mr-2 inline-block" />
-			{m["about.resources.source"]()}
-		</a>
-		<a
-			href="mailto:{CONTACT_EMAIL}"
-			target="_blank"
-			rel="noopener noreferrer"
-			class={clsx(
-				"btn flex flex-1 items-center justify-center gap-2 rounded-full bg-button p-4 text-black dynadark:text-white",
-				!$effects && "!scale-100",
-			)}
-		>
-			<MailIcon size="24" class="mr-2 inline-block" />
-			{m["about.resources.email"]()}
+			<GitForkIcon size="24" class="mr-2 inline-block shrink-0" />
+			{m["about.resources.upstream"]()}
 		</a>
 	</div>
 </Panel>

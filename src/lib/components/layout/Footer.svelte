@@ -1,6 +1,7 @@
 <script lang="ts" context="module">
 	import { resolve } from "$app/paths";
-	import { GITHUB_URL_VERT, DISCORD_URL } from "#lib/util/consts";
+	import { GITHUB_URL_SOURCE, GITHUB_URL_VERT } from "#lib/util/consts";
+	import { link, sanitize } from "#lib/store/index.svelte";
 	import { m } from "#lib/paraglide/messages";
 
 	declare const __COMMIT_HASH__: string | undefined;
@@ -26,21 +27,23 @@
 		<p>•</p>
 		<a
 			class="font-normal hover:underline"
-			href={GITHUB_URL_VERT}
+			href={GITHUB_URL_SOURCE}
 			target="_blank"
 			rel="external"
 		>
 			{m["footer.source_code"]()}
 		</a>
 		<p>•</p>
-		<a
-			class="font-normal hover:underline"
-			href={DISCORD_URL}
-			target="_blank"
-			rel="external"
-		>
-			{m["footer.discord_server"]()}
-		</a>
+		<p class="footer-credit">
+			{@html sanitize(
+				link(
+					"vert_link",
+					m["footer.based_on"](),
+					GITHUB_URL_VERT,
+					true,
+				),
+			)}
+		</p>
 		<p>•</p>
 		<a class="font-normal hover:underline" href={resolve("/privacy")}>
 			{m["footer.privacy_policy"]()}
@@ -49,7 +52,7 @@
 			<p>•</p>
 			<a
 				class="font-normal hover:underline"
-				href="{GITHUB_URL_VERT}/commit/{commitHash}"
+				href="{GITHUB_URL_SOURCE}/commit/{commitHash}"
 				target="_blank"
 				rel="external"
 			>
@@ -63,3 +66,9 @@
 		style="background: linear-gradient(to bottom, transparent, var(--bg) 100%)"
 	></div>
 </footer>
+
+<style lang="postcss">
+	.footer-credit :global(a) {
+		@apply font-normal hover:underline;
+	}
+</style>

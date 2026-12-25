@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Panel from "#lib/components/visual/Panel.svelte";
-	import { GITHUB_URL_VERTD } from "#lib/util/consts";
+	import { APP_NAME, GITHUB_URL_VERTD } from "#lib/util/consts";
 	import { ServerIcon } from "@lucide/svelte";
 	import type { ISettings } from "./index.svelte";
 	import clsx from "clsx";
@@ -12,7 +12,6 @@
 		VertdInstance,
 		getVertdCustomHeaders,
 		vertdSizeLimit,
-		type VertdInner,
 	} from "./vertdSettings.svelte";
 	import FancyInput from "#lib/components/functional/FancyInput.svelte";
 	import { formatBytes } from "#lib/util/file";
@@ -95,7 +94,9 @@
 			</p>
 
 			<p class="text-sm font-normal text-muted">
-				{@html sanitize(m["settings.vertd.description.main"]())}
+				{@html sanitize(
+					m["settings.vertd.description.main"]({ app: APP_NAME }),
+				)}
 			</p>
 			<p class="text-sm font-normal text-muted">
 				{@html sanitize(
@@ -123,60 +124,13 @@
 					<p class="text-base font-bold">
 						{m["settings.vertd.instance.label"]()}
 					</p>
-					<Dropdown
-						options={[
-							m["settings.vertd.instance.auto"](),
-							m["settings.vertd.instance.eu"](),
-							m["settings.vertd.instance.us"](),
-							m["settings.vertd.instance.custom"](),
-						]}
-						onselect={(selected) => {
-							let inner: VertdInner;
-							switch (selected) {
-								case m["settings.vertd.instance.auto"]():
-									inner = { type: "auto" };
-									break;
-								case m["settings.vertd.instance.eu"]():
-									inner = { type: "eu" };
-									break;
-								case m["settings.vertd.instance.us"]():
-									inner = { type: "us" };
-									break;
-								case m["settings.vertd.instance.custom"]():
-									inner = {
-										type: "custom",
-									};
-									break;
-								default:
-									inner = { type: "auto" };
-							}
-							VertdInstance.instance.set(inner);
-						}}
-						selected={(() => {
-							switch (VertdInstance.instance.innerData().type) {
-								case "auto":
-									return m["settings.vertd.instance.auto"]();
-								case "eu":
-									return m["settings.vertd.instance.eu"]();
-								case "us":
-									return m["settings.vertd.instance.us"]();
-								case "custom":
-									return m[
-										"settings.vertd.instance.custom"
-									]();
-							}
-						})()}
-						style="settings"
+					<FancyInput
+						type="text"
+						placeholder={m[
+							"settings.vertd.instance.url_placeholder"
+						]()}
+						bind:value={settings.vertdURL}
 					/>
-					{#if VertdInstance.instance.innerData().type === "custom"}
-						<FancyInput
-							type="text"
-							placeholder={m[
-								"settings.vertd.instance.url_placeholder"
-							]()}
-							bind:value={settings.vertdURL}
-						/>
-					{/if}
 					<p class="text-sm font-normal text-muted">
 						{m["settings.vertd.info"]({
 							sizeLimit: vertdSizeLimitLabel,

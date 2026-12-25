@@ -29,7 +29,9 @@ export class PandocConverter extends Converter {
 				signal: AbortSignal.timeout(60_000),
 			});
 			if (!response.ok)
-				throw new Error(`Failed to fetch WASM: ${response.status} ${response.statusText}`);
+				throw new Error(
+					`Failed to fetch WASM: ${response.status} ${response.statusText}`,
+				);
 			this.wasm = await response.arrayBuffer();
 
 			this.status = "ready";
@@ -69,7 +71,10 @@ export class PandocConverter extends Converter {
 			worker.postMessage(loadMsg);
 			const loaded = await waitForMessage(
 				worker,
-				AbortSignal.any([cancellation.signal, AbortSignal.timeout(30_000)]),
+				AbortSignal.any([
+					cancellation.signal,
+					AbortSignal.timeout(30_000),
+				]),
 				"loaded",
 			);
 			if (loaded.type === "error") throw new Error(loaded.error);
@@ -106,7 +111,7 @@ export class PandocConverter extends Converter {
 					case "PandocParseError": {
 						if (error.includes("JSON missing pandoc-api-version")) {
 							throw new Error(
-								`This JSON file is not a pandoc-converted JSON file. It must be converted with pandoc / VERT to be converted again.`,
+								`This JSON file is not a pandoc-converted JSON file. It must be converted with pandoc to be converted again.`,
 							);
 						}
 					}

@@ -1,5 +1,5 @@
 {
-  description = "VERT.sh";
+  description = "Chrysalis (based on VERT)";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";

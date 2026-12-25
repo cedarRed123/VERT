@@ -1,16 +1,38 @@
-<svg
-	width="100%"
-	height="100%"
-	viewBox="0 0 300 83"
-	version="1.1"
-	xmlns="http://www.w3.org/2000/svg"
-	xmlns:xlink="http://www.w3.org/1999/xlink"
-	xml:space="preserve"
-	style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"
+<script lang="ts">
+	import { APP_NAME } from "#lib/util/consts";
+</script>
+
+<!-- the app mark (one-colour version of static/brand/chrysalis-mark.svg) and name -->
+<span
+	class="flex h-full w-full items-center justify-center gap-1.5 text-on-accent"
 >
-	<g transform="matrix(0.172257,0,0,0.172257,-160.012,-223.436)">
+	<svg
+		viewBox="0 0 64 64"
+		class="h-full w-auto shrink-0"
+		aria-hidden="true"
+		xmlns="http://www.w3.org/2000/svg"
+	>
 		<path
-			d="M1082.77,1777.46L928.913,1297.11L1043.78,1297.11L1191.37,1777.46L1082.77,1777.46ZM1188.94,1620.03L1285.35,1297.11L1398.82,1297.11L1261.8,1724.91L1188.94,1620.03ZM1803.99,1777.46L1441.99,1777.46L1441.99,1297.11L1801.21,1297.11L1801.21,1398.05L1549.89,1398.05L1549.89,1485.77L1771.27,1485.77L1771.27,1581.14L1549.89,1581.14L1549.89,1676.52L1803.99,1676.52L1803.99,1777.46ZM1980.12,1615.25L1980.12,1777.46L1872.22,1777.46L1872.22,1297.11L2069.23,1297.11C2127.24,1297.11 2171.57,1311.49 2202.2,1340.27C2232.83,1369.04 2248.14,1407.57 2248.14,1455.83C2248.14,1504.1 2232.83,1542.74 2202.2,1571.74C2187.36,1585.8 2169.3,1596.44 2148.04,1603.69L2261.37,1777.46L2140.24,1777.46L2042.05,1615.25L1980.12,1615.25ZM1980.12,1398.05L1980.12,1514.31L2062.96,1514.31C2089.42,1514.31 2108.56,1509.32 2120.4,1499.34C2132.23,1489.36 2138.15,1474.86 2138.15,1455.83C2138.15,1436.8 2132.23,1422.42 2120.4,1412.67C2108.56,1402.92 2089.42,1398.05 2062.96,1398.05L1980.12,1398.05ZM2422.18,1398.05L2282.95,1398.05L2282.95,1297.11L2668.62,1297.11L2668.62,1398.05L2529.39,1398.05L2529.39,1777.46L2422.18,1777.46L2422.18,1398.05Z"
+			d="M32 2V12"
+			stroke="currentColor"
+			stroke-width="4"
+			stroke-linecap="round"
 		/>
-	</g>
-</svg>
+		<path
+			d="M32 11C38.5 11 44.5 16.5 46 26.5C47.5 37.5 43 50 34.2 60.2C33 61.4 31 61.4 29.8 60.2C21 50 16.5 37.5 18 26.5C19.5 16.5 25.5 11 32 11Z"
+			fill="currentColor"
+		/>
+		<path
+			d="M19.2 26.6Q32 33.6 44.8 26.6"
+			fill="none"
+			stroke="var(--accent-gold)"
+			stroke-width="4"
+			stroke-linecap="round"
+		/>
+		<circle cx="38.5" cy="40" r="2.4" fill="var(--accent-gold)" />
+		<circle cx="39.5" cy="48" r="2" fill="var(--accent-gold)" />
+	</svg>
+	<span class="font-display text-[17px] leading-none tracking-tight">
+		{APP_NAME}
+	</span>
+</span>
