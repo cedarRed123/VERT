@@ -34,7 +34,9 @@ export const WORKER_OFFICE_FORMATS = [
 	"csv",
 ];
 
-export const WORKER_VIDEO_INPUTS = ["mp4", "mov", "mkv", "webm", "avi", "m4v"];
+// mp4 is listed once, as a full input+output format below. A second mp4 entry with
+// toSupported=false would be found first and hide the worker for MP4 output.
+export const WORKER_VIDEO_INPUTS = ["mov", "mkv", "webm", "avi", "m4v"];
 
 export class WorkerConverter extends Converter {
 	public name = "worker";
@@ -58,7 +60,8 @@ export class WorkerConverter extends Converter {
 	public async getAvailableSettings(
 		input: VertFile,
 	): Promise<SettingCategories> {
-		if (!WORKER_VIDEO_INPUTS.includes(input.from.replace(".", ""))) {
+		const from = input.from.replace(".", "");
+		if (from !== "mp4" && !WORKER_VIDEO_INPUTS.includes(from)) {
 			return {};
 		}
 		return {
