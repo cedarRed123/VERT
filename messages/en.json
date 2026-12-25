@@ -15,7 +15,7 @@
 	},
 	"upload": {
 		"title": "The file converter you'll love.",
-		"subtitle": "All file processing is done on your device. No file size limit, no ads, and completely open source.",
+		"subtitle": "Most files are converted in your browser. Office documents, PDFs and target-size video are sent to the worker server you have set up. No ads, and completely open source.",
 		"uploader": {
 			"text": "Drop or click to {action}",
 			"convert": "convert"

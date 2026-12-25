@@ -42,6 +42,8 @@ pub fn route(input_ext: &str, output_ext: &str) -> Result<Route> {
         return match output.as_str() {
             "png" | "jpg" => Ok(Route::PdfToImage),
             "txt" => Ok(Route::PdfToText),
+            // LibreOffice imports PDF (through Draw) and writes the office formats.
+            "docx" | "doc" | "odt" | "rtf" | "html" | "odp" | "pptx" | "ppt" => Ok(Route::Office),
             _ => bail!("PDF input can only be converted to {}", PDF_OUTPUTS.join(", ")),
         };
     }
@@ -49,6 +51,10 @@ pub fn route(input_ext: &str, output_ext: &str) -> Result<Route> {
         return Ok(Route::Office);
     }
     bail!("no converter for {input} to {output}")
+}
+
+fn is_pdf(path: &Path) -> bool {
+    path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("pdf"))
 }
 
 /// Convert `input` to `output_ext` inside `workdir`. Returns the output path.
@@ -68,10 +74,20 @@ async fn office(input: &Path, output_ext: &str, workdir: &Path) -> Result<std::p
     let soffice = soffice_path();
     let profile = workdir.join("lo-profile");
     let profile_url = format!("file:///{}", profile.to_string_lossy().replace('\\', "/"));
-    let mut child = Command::new(&soffice)
-        .arg("--headless")
+    let mut cmd = Command::new(&soffice);
+    cmd.arg("--headless")
         .arg("--norestore")
-        .arg(format!("-env:UserInstallation={profile_url}"))
+        .arg(format!("-env:UserInstallation={profile_url}"));
+    // A PDF has to be imported with the right LibreOffice module: Writer for Word
+    // and text formats, Impress for presentations. Other targets are rejected earlier.
+    if is_pdf(input) {
+        let filter = match output_ext {
+            "odp" | "pptx" | "ppt" => "impress_pdf_import",
+            _ => "writer_pdf_import",
+        };
+        cmd.arg(format!("--infilter={filter}"));
+    }
+    let mut child = cmd
         .args(["--convert-to", output_ext, "--outdir"])
         .arg(workdir)
         .arg(input)
@@ -102,7 +118,8 @@ async fn pdf_to_image(input: &Path, output_ext: &str, workdir: &Path) -> Result<
     // First page only, for a single output file. Multi-page output is not supported yet.
     let prefix = workdir.join("page");
     let mut cmd = Command::new("pdftoppm");
-    cmd.args(["-r", "150", "-f", "1", "-l", "1"]);
+    // 300 DPI, PNG by default: no lossy step. JPG is only written when asked for.
+    cmd.args(["-r", "300", "-f", "1", "-l", "1"]);
     cmd.arg(if output_ext == "jpg" { "-jpeg" } else { "-png" });
     cmd.arg("-singlefile").arg(input).arg(&prefix);
     run_with_timeout(cmd, "pdftoppm").await?;
@@ -160,7 +177,9 @@ mod tests {
     fn routes_pdf_inputs() {
         assert_eq!(route("pdf", "png").unwrap(), Route::PdfToImage);
         assert_eq!(route("pdf", "txt").unwrap(), Route::PdfToText);
-        assert!(route("pdf", "docx").is_err());
+        assert_eq!(route("pdf", "docx").unwrap(), Route::Office);
+        assert!(route("pdf", "xlsx").is_err());
+        assert!(route("pdf", "mp4").is_err());
     }
 
     #[test]

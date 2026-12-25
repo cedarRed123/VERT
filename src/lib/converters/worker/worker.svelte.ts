@@ -49,6 +49,9 @@ export class WorkerConverter extends Converter {
 			),
 			...WORKER_VIDEO_INPUTS.map((f) => new FormatInfo(f, true, false, true)),
 			new FormatInfo("mp4", true, true, true),
+			// PDF to image: outputs only. The worker never takes PNG or JPG as input.
+			new FormatInfo("png", false, true, true),
+			new FormatInfo("jpg", false, true, true),
 		],
 	);
 
