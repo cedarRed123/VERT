@@ -1,0 +1,18 @@
+[package]
+name = "vert-worker"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "VERT worker: target-size video compression and office/PDF conversion over HTTP."
+repository = "https://github.com/cedarRed123/VERT"
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", features = ["multipart"] }
+clap = { version = "4", features = ["derive"] }
+tempfile = "3"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors"] }
+
+[profile.release]
+opt-level = 3
